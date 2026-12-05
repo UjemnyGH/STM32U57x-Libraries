@@ -7,6 +7,13 @@ typedef unsigned int uint32_t;
 
 typedef volatile unsigned int uio32_t;
 
+typedef enum bool_e {
+  False = 0,
+  True = 1,
+  Low = False,
+  High = True
+} bool_t;
+
 #define BIT(b) (1 << b)
 #define MASK32(low, high) ((0xFFFFFFFF << low) & (0xFFFFFFFF >> high))
 
