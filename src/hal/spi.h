@@ -49,8 +49,61 @@ typedef enum spi_control2_e {
 } spi_control2_t;
 
 typedef enum spi_config1_e {
-  // TODO: config
+  spi_config1_dataFrameSizeMask              = MASK32(0, 4),
+  spi_config1_dataFrameSizeShift             = 0,
+
+  spi_config1_fifoThresholdLevelMask         = MASK32(5, 8),
+  spi_config1_fifoThresholdLevelShift        = 5,
+
+  spi_config1_slaveRepeatslastRxDataToMaster = BIT(9),
+  spi_config1_rxDmaStreamEnable              = BIT(14),
+  spi_config1_txDmaStreamEnable              = BIT(15),
+
+  spi_config1_crcFrameSizeMask               = MASK32(16, 20),
+  spi_config1_crcFrameSizeShift              = 16,
+
+  spi_config1_crcCalcEnable                  = BIT(22),
+
+  spi_config1_baudrateDiv2                   = 0,
+  spi_config1_baudrateDiv4                   = BIT(28),
+  spi_config1_baudrateDiv8                   = BIT(29),
+  spi_config1_baudrateDiv16                  = BIT(28) | BIT(29),
+  spi_config1_baudrateDiv32                  = BIT(30),
+  spi_config1_baudrateDiv64                  = BIT(28) | BIT(30),
+  spi_config1_baudrateDiv128                 = BIT(29) | BIT(30),
+  spi_config1_baudrateDiv256                 = BIT(28) | BIT(29) | BIT(30),
+  spi_config1_baudrateDivMask                = MASK32(28, 30),
+
+  spi_config1_bypassEnable                   = BIT(31),
+  
+  spi_config1_reset                          = 0x00070007
 } spi_config1_t;
+
+typedef enum spi_config2_e {
+  spi_config2_masterNssIdlenessMask          = MASK32(0, 3),
+  spi_config2_masterNssIdlenessShift         = 0,
+  spi_config2_masterInterDataIdlenessMask    = MASK32(4, 7),
+  spi_config2_masterInterDataIdlenessShift   = 4,
+  spi_config2_readySignalManagment           = BIT(13),
+  spi_config2_readySignalPolarityLow         = BIT(14),
+  spi_config2_swapMisoWithMosi               = BIT(15),
+  spi_config2_spiCommModeFullDuplex          = 0,
+  spi_config2_spiCommModeSimplexTx           = BIT(17),
+  spi_config2_spiCommModeSimplexRx           = BIT(18),
+  spi_config2_spiCommModeHalfDuplex          = BIT(17) | BIT(18),
+  spi_config2_spiCommModeMask                = MASK32(17, 18),
+  spi_config2_spiTIMode                      = BIT(19),
+  spi_config2_spiAsMaster                    = BIT(22),
+  spi_config2_dataFormatLsbFirst             = BIT(23),
+  spi_config2_clockPhase                     = BIT(24),
+  spi_config2_clockPolarity                  = BIT(25),
+  spi_config2_softSsi                        = BIT(26),
+  spi_config2_nssPolarityHighActive          = BIT(28),
+  spi_config2_nssOutputEnable                = BIT(29),
+  spi_config2_nssOutputManagment             = BIT(30),
+  spi_config2_spiTakesControlOverGpioAltFunc = BIT(31),
+  spi_config2_reset                          = 0x0
+} spi_config2_t;
 
 typedef enum spi_status_e {
   spi_status_rxPacketAvailable          = BIT(0),
@@ -81,5 +134,17 @@ typedef enum spi_status_e {
   spi_status_reset                      = 0x1002,
   spi_status_resetInt                   = 0x0
 } spi_status_t;
+
+void spi_enable(spi_t *const pSpi);
+
+void spi_disable(spi_t *const pSpi);
+
+void spi_enableInterrupt(spi_t *const pSpi, uint8_t statusB9);
+
+void spi_setupConfig(spi_t *const pSpi, uint32_t config1, uint32_t config2);
+
+void spi_write(spi_t *const pSpi, uint32_t value);
+
+uint32_t spi_read(spi_t *const pSpi);
 
 #endif
